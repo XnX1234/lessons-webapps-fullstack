@@ -13,6 +13,21 @@ function App()
 
 	return (
 		<div>
+			<section>
+				<h1>Cytat dnia</h1>
+				{(() => {
+					let num = randNum(store.length);
+					let returnv = store[num].text + String.fromCharCode(8212);
+
+					if(store[num].author == null)
+					{return returnv + ("Autor Nieznany");} 
+					return returnv + (store[num].author);
+					})()
+				}
+			</section><p /><p />
+			<span><br />
+				<h2>Cytat:</h2>
+			</span>
 			<span>
 				{store[number].text} &#8212; {
 					(() => {
@@ -38,6 +53,29 @@ function App()
 			</section>
 		</div>
 	)
+}
+
+function randNum(range)
+{
+	let data = new Date();
+	let num = data.getDay();
+	let i = 0;
+
+	if(num % 3 == 0) { num **= 1.67; } else if(num % 2 == 0) { num += 11; } else { num += 67; }
+
+	while(num >= range && i < 100)
+	{
+		num = num / 2; num = Math.trunc(num);
+		i++;
+	}
+	if(num >= range)
+	{
+		return 0;
+	}
+	else
+	{
+		return num;
+	}
 }
 
 export default App
